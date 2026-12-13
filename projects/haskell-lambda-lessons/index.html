@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lambda Lessons Haskell</title>
+<meta name="claude:search" content="A W3Schools-style tutorial website for the Haskell programming language, with a chapter sidebar, example boxes with Show output buttons, and fill-in-the-blank exercises. Includes an operator reference comparing Haskell operators with Python, JavaScript and C/Java, a precedence and fixity ladder, operator gotchas, and a section on features unique to Haskell. Purple Haskell-themed learning site, like an online programming course or language reference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131d);--ink:light-dark(#1d1a26,#ece8f5);--mut:light-dark(#5a5468,#b3abc6);--p:light-dark(#453a62,#2b2440);--p2:light-dark(#5e5086,#8f7fc4);--acc:#f25f4c;--ex:light-dark(#efedf5,#221d2e);--side:light-dark(#f4f2f8,#1c1826);--line:light-dark(#ddd8e8,#352f45);--cb:light-dark(#ffffff,#110f17);--note:light-dark(#fff3c4,#3a3320);--good:light-dark(#1e7a4f,#5fd39b);--bad:light-dark(#b3261e,#ff8a80);--tint:light-dark(#d9d3ea,#3a3156)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+code,pre,kbd{font-family:"Source Code Pro",ui-monospace,Menlo,monospace;font-size:.88em}
+code{overflow-wrap:anywhere}pre,.scroll{overflow-x:auto}
+p code,li code,td code{background:var(--ex);padding:1px 5px;border-radius:4px}
+a{color:var(--p2)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;margin:18px 0 14px}
+h2{font-size:26px;line-height:1.2;margin:36px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:22px 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:0;z-index:30;background:var(--p);color:#fff;display:flex;align-items:center;gap:6px;min-height:56px;padding:0 max(12px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:21px;padding-right:12px;flex:none}
+.brand svg{flex:none}
+.groups{display:flex;overflow-x:auto;flex:1;scrollbar-width:none}
+.groups a{color:#fff;text-decoration:none;padding:16px 14px;flex:none;font-weight:600;opacity:.85}
+.groups a:hover,.groups a.on{background:rgba(255,255,255,.14);opacity:1}
+#menu{display:none;flex:none;background:none;border:0;color:#fff;width:44px;height:44px;border-radius:6px;cursor:pointer}
+#menu:focus-visible,.btn:focus-visible,input:focus-visible,#side a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:900px){#menu{display:grid;place-items:center}.brand span{display:none}}
+</style>
+<header class="top">
+  <button id="menu" aria-label="Open chapter menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#f25f4c"/><path d="M8 7h4l9 17h-4l-4-8-4 8H5l6-11z" fill="#fff"/></svg><span>Lambda Lessons</span></a>
+  <nav class="groups" aria-label="Sections">
+    <a href="#intro" data-g="tut">Tutorial</a>
+    <a href="#ops" data-g="ops">Operators</a>
+    <a href="#unique" data-g="uni">Unique to Haskell</a>
+    <a href="#ref" data-g="ref">Reference</a>
+  </nav>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr)}
+#side{position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:14px 0 40px}
+#side .sb{padding:0 14px 10px}
+#q{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+#side h4{margin:18px 16px 4px;font-size:15px;color:var(--mut);font-weight:700}
+#side a{display:block;padding:7px 16px 7px 20px;color:var(--ink);text-decoration:none;font-size:16px}
+#side a:hover{background:var(--tint)}
+#side a.on{background:var(--p2);color:#fff;font-weight:600}
+#side .none{padding:8px 16px;color:var(--mut);font-size:15px}
+main{padding:0 max(16px,4vw) 0}
+.page>.in{max-width:900px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}#side{position:fixed;top:56px;left:0;bottom:0;height:auto;width:min(320px,86vw);z-index:25;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 0 100vmax rgba(0,0,0,0);}body.open #side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}}
+.js .page{display:none}.js .page.on{display:block}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--p2);color:#fff;font:600 16px "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--p2);box-shadow:inset 0 0 0 2px var(--p2)}
+.btn.hot{background:var(--acc)}
+.lead{font-size:19px;color:var(--mut);max-width:68ch}
+.ex,.quiz{background:var(--ex);border-radius:10px;padding:14px 18px 18px;margin:18px 0}
+.ex h3,.quiz h3{margin:0 0 10px;font-size:20px}
+.ex pre,.quiz pre,pre.code{background:var(--cb);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0;line-height:1.5;font-size:15.5px}
+pre.code{margin:14px 0}
+.ex pre code,pre.code code{background:none;padding:0;font-size:inherit}
+.ex .out{margin-top:10px;background:light-dark(#2b2440,#0d0b12);color:#e9e4f6;border-color:transparent}
+.ex .out::before{content:"Output";display:block;font:600 13px "Source Sans 3",sans-serif;color:#b9aee0;margin-bottom:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.note{background:var(--note);border-radius:10px;padding:12px 18px;margin:18px 0}
+.note p{margin:6px 0}
+.note b:first-child{display:block}
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--p);color:#fff;font-weight:600}
+tr:nth-child(even) td{background:var(--side)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mut);white-space:normal}.stack td:empty{display:none}}
+.quiz pre{font-size:16px}
+.quiz input{font:inherit;font-size:16px;padding:4px 6px;border:2px solid var(--p2);border-radius:5px;background:var(--bg);color:var(--ink);width:9ch;min-height:36px}
+.res{align-self:center;font-weight:700}.res.good{color:var(--good)}.res.bad{color:var(--bad)}
+.hljs-keyword,.hljs-built_in{color:light-dark(#8f2d87,#e59ad9);font-weight:600}
+.hljs-type,.hljs-title{color:light-dark(#2f55b8,#8fb3ff)}
+.hljs-string{color:light-dark(#a8551b,#f0b27a)}
+.hljs-number{color:light-dark(#0b7a6c,#6fdcc8)}
+.hljs-comment{color:var(--mut);font-style:italic}
+.hljs-meta{color:light-dark(#7a6a00,#e2cf6a)}
+.hljs-operator,.hljs-symbol{color:var(--acc)}
+.tex{font-size:1.05em}
+div.tex{overflow-x:auto;padding:6px 0}
+</style>
+<div class="wrap">
+<aside id="side" aria-label="Chapters">
+  <div class="sb"><label for="q" class="vh" style="position:absolute;left:-9999px">Search chapters</label><input id="q" type="search" placeholder="Search Haskell topics…" autocomplete="off"></div>
+  <div id="toc"></div>
+</aside>
+<main>
+
+<!-- ===================== HOME ===================== -->
+<style>
+.hero{margin:0 calc(-1*max(16px,4vw));background:var(--p);color:#fff;padding:clamp(28px,5vw,60px) max(16px,4vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,56px);margin:0 0 12px}
+.hero p{font-size:20px;margin:0 0 22px;color:#ddd6ee;max-width:34ch}
+.hero .btn{background:#fff;color:#453a62}.hero .btn.hot{background:var(--acc);color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0}
+.tracks a{display:block;background:var(--ex);border-radius:12px;padding:18px;color:var(--ink);text-decoration:none}
+.tracks a:hover{background:var(--tint)}
+.tracks b{display:block;font-size:22px;margin-bottom:4px}
+.tracks span{color:var(--mut);font-size:16px}
+.tracks i{display:block;font-style:normal;color:var(--p2);font-weight:700;margin-top:10px}
+.facts{margin:34px calc(-1*max(16px,4vw)) 0;background:var(--p2);color:#fff;padding:clamp(24px,4vw,44px) max(16px,4vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.facts b{display:block;font-size:44px;line-height:1.05;font-weight:800}
+.facts span{color:#efeaff}
+</style>
+<section class="page" id="home" data-g="tut" data-t="Haskell Home">
+  <div class="hero">
+    <div>
+      <h1>Learn Haskell</h1>
+      <p>A purely functional, lazily evaluated, statically typed language. Learn it chapter by chapter, with examples you can run in GHCi.</p>
+      <div class="bar"><a class="btn hot" href="#intro">Start learning ❯</a><a class="btn" href="#ops">Operator guide</a></div>
+    </div>
+    <svg viewBox="0 0 560 320" role="img" aria-label="Lazy evaluation: take 5 of an infinite list evaluates only the first five elements">
+      <circle cx="480" cy="50" r="120" fill="#5e5086" opacity=".55"/>
+      <text x="350" y="318" font-size="320" font-family="Source Sans 3,sans-serif" font-weight="800" fill="#fff" opacity=".06">λ</text>
+      <rect x="30" y="26" width="214" height="46" rx="9" fill="#2b2440"/>
+      <text x="48" y="56" fill="#fff" font-family="Source Code Pro,monospace" font-size="21">take 5 [1..]</text>
+      <path d="M137 72V108" stroke="#f25f4c" stroke-width="3"/><path d="M129 102l8 10 8-10" fill="none" stroke="#f25f4c" stroke-width="3"/>
+      <g font-family="Source Sans 3,sans-serif" font-weight="700" font-size="25" text-anchor="middle">
+        <rect x="34" y="126" width="52" height="52" rx="8" fill="#2b2440" opacity=".7"/><rect x="30" y="120" width="52" height="52" rx="8" fill="#fff"/><text x="56" y="155" fill="#453a62">1</text>
+        <rect x="96" y="126" width="52" height="52" rx="8" fill="#2b2440" opacity=".7"/><rect x="92" y="120" width="52" height="52" rx="8" fill="#fff"/><text x="118" y="155" fill="#453a62">2</text>
+        <rect x="158" y="126" width="52" height="52" rx="8" fill="#2b2440" opacity=".7"/><rect x="154" y="120" width="52" height="52" rx="8" fill="#fff"/><text x="180" y="155" fill="#453a62">3</text>
+        <rect x="220" y="126" width="52" height="52" rx="8" fill="#2b2440" opacity=".7"/><rect x="216" y="120" width="52" height="52" rx="8" fill="#fff"/><text x="242" y="155" fill="#453a62">4</text>
+        <rect x="282" y="126" width="52" height="52" rx="8" fill="#2b2440" opacity=".7"/><rect x="278" y="120" width="52" height="52" rx="8" fill="#fff"/><text x="304" y="155" fill="#453a62">5</text>
+        <rect x="341" y="121" width="50" height="50" rx="8" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".6"/><text x="366" y="155" fill="#fff" opacity=".6">6</text>
+        <rect x="403" y="121" width="50" height="50" rx="8" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".38"/><text x="428" y="155" fill="#fff" opacity=".38">7</text>
+        <rect x="465" y="121" width="50" height="50" rx="8" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".2"/><text x="490" y="155" fill="#fff" opacity=".2">…</text>
+      </g>
+      <path d="M520 146H556" stroke="#fff" stroke-width="2" stroke-dasharray="3 6" opacity=".2"/>
+      <path d="M30 188v8H330v-8" fill="none" stroke="#f25f4c" stroke-width="3"/>
+      <path d="M341 188v8H515v-8" fill="none" stroke="#cfc6e6" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="180" y="220" fill="#fff" font-family="Source Sans 3,sans-serif" font-size="17" text-anchor="middle">evaluated on demand</text>
+      <text x="428" y="220" fill="#cfc6e6" font-family="Source Sans 3,sans-serif" font-size="17" text-anchor="middle">thunks, never computed</text>
+      <path d="M180 228V254" stroke="#f25f4c" stroke-width="3"/><path d="M172 248l8 10 8-10" fill="none" stroke="#f25f4c" stroke-width="3"/>
+      <rect x="92" y="262" width="176" height="46" rx="9" fill="#f25f4c"/>
+      <text x="180" y="292" fill="#fff" font-family="Source Code Pro,monospace" font-size="21" text-anchor="middle">[1,2,3,4,5]</text>
+    </svg>
+  </div>
+  <div class="in">
+    <div class="tracks">
+      <a href="#intro"><b>Tutorial</b><span>From your first <code>main</code> to type classes and monads, in short chapters.</span><i>Start ❯</i></a>
+      <a href="#ops"><b>Operators</b><span>Every common operator, how it differs from Python, JavaScript and C, and its precedence.</span><i>Explore ❯</i></a>
+      <a href="#unique"><b>Unique to Haskell</b><span>Purity, laziness, type classes, no null, and other ideas you won't find elsewhere.</span><i>Discover ❯</i></a>
+      <a href="#ref"><b>Reference</b><span>Prelude cheat sheet with types, plus the GHCi commands you'll use daily.</span><i>Look up ❯</i></a>
+    </div>
+    <div class="ex"><h3>Haskell example</h3>
+<pre class="code"><code>-- Sum of the squares of the odd numbers from 1 to 10
+main :: IO ()
+main = print (sum [x * x | x &lt;- [1..10], odd x])</code></pre>
+<pre class="out">165</pre></div>
+  </div>
+  <div class="facts">
+    <div><b>1990</b><span>First Haskell language report published</span></div>
+    <div><b>2010</b><span>Haskell 2010, the current language standard</span></div>
+    <div><b>GHC</b><span>The Glasgow Haskell Compiler, the de facto standard implementation</span></div>
+  </div>
+</section>
+
+<!-- ===================== TUTORIAL ===================== -->
+<section class="page" id="intro" data-g="tut" data-t="Haskell Intro"><div class="in">
+<h1>Haskell Introduction</h1>
+<p class="lead">Haskell is a general-purpose, purely functional programming language named after the logician Haskell B. Curry.</p>
+<h2>What is Haskell?</h2>
+<ul>
+<li><b>Purely functional</b>: functions have no side effects. Given the same input, a function always returns the same output.</li>
+<li><b>Lazy</b>: expressions are not evaluated until their value is actually needed.</li>
+<li><b>Statically typed</b>: every expression has a type checked at compile time.</li>
+<li><b>Type inference</b>: the compiler works out most types for you, so you rarely have to write them.</li>
+<li><b>Immutable</b>: once a name is bound to a value, it never changes.</li>
+</ul>
+<h2>Why learn Haskell?</h2>
+<p>Haskell changes the way you think about programs. Ideas that started or matured in Haskell, such as type classes, monadic effects, and algebraic data types with pattern matching, now appear in Rust, Scala, Swift, Kotlin, TypeScript and modern Java. Haskell is used in compilers, finance, blockchain, static analysis and research.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>main :: IO ()
+main = putStrLn "Hello, World!"</code></pre>
+<pre class="out">Hello, World!</pre></div>
+<div class="note"><b>Note</b><p>The line <code>main :: IO ()</code> is a <em>type signature</em>. Read <code>::</code> as "has type". It says <code>main</code> is an IO action that returns nothing useful, written <code>()</code>.</p></div>
+</div></section>
+
+<section class="page" id="start" data-g="tut" data-t="Get Started"><div class="in">
+<h1>Haskell Get Started</h1>
+<p class="lead">To run Haskell you need the GHC compiler. The recommended installer is GHCup, which also installs the Cabal build tool and the language server.</p>
+<h2>Install</h2>
+<p>Follow the instructions at <a href="https://www.haskell.org/ghcup/">haskell.org/ghcup</a> for your operating system. When it finishes, check the install:</p>
+<pre class="code"><code>$ ghc --version</code></pre>
+<h2>GHCi: the interactive prompt</h2>
+<p>Type <code>ghci</code> in a terminal to start a REPL. You can evaluate expressions directly:</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> 2 + 3 * 4
+ghci> "Haskell" ++ "!"
+ghci> :t 'a'</code></pre>
+<pre class="out">14
+"Haskell!"
+'a' :: Char</pre></div>
+<h2>Your first program</h2>
+<p>Save this as <code>Main.hs</code>:</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>main :: IO ()
+main = do
+  putStrLn "Hello from a compiled program"
+  print (product [1..10])</code></pre>
+<pre class="out">Hello from a compiled program
+3628800</pre></div>
+<p>Then compile and run it, or run it directly as a script:</p>
+<pre class="code"><code>$ ghc Main.hs
+$ ./Main
+
+$ runghc Main.hs</code></pre>
+<div class="note"><b>Tip</b><p>Inside GHCi, <code>:l Main.hs</code> loads a file, <code>:r</code> reloads it after you edit, and <code>:q</code> quits. See the <a href="#ref">Reference</a> page for more commands.</p></div>
+</div></section>
+
+<section class="page" id="syntax" data-g="tut" data-t="Syntax &amp; Comments"><div class="in">
+<h1>Haskell Syntax</h1>
+<p class="lead">Haskell syntax is small. The biggest surprise for newcomers: calling a function needs no parentheses and no commas.</p>
+<h2>Function application</h2>
+<p>Write the function name, then its arguments separated by spaces. Parentheses are only for grouping.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> max 3 7
+ghci> max (2 + 1) (max 7 9)
+ghci> succ 41</code></pre>
+<pre class="out">7
+9
+42</pre></div>
+<p>Function application binds tighter than any operator, so <code>succ 2 * 10</code> means <code>(succ 2) * 10</code>, which is <code>30</code>.</p>
+<h2>Definitions</h2>
+<p>Use <code>=</code> to define a name. This is an equation, not an assignment: you cannot change it later.</p>
+<pre class="code"><code>greeting = "hello"
+answer   = 42
+double x = x * 2</code></pre>
+<h2>Indentation (the layout rule)</h2>
+<p>Like Python, Haskell uses indentation to group code. Lines that continue a block must be indented more than the start of the definition.</p>
+<pre class="code"><code>main = do
+  putStrLn "line one"    -- same column: same block
+  putStrLn "line two"</code></pre>
+<h2>Names</h2>
+<ul>
+<li>Functions and variables start with a lowercase letter: <code>total</code>, <code>mapPairs</code>.</li>
+<li>Types and data constructors start with an uppercase letter: <code>Int</code>, <code>Just</code>, <code>True</code>.</li>
+<li>Names may contain a prime: <code>x'</code> and <code>foldl'</code> are valid names.</li>
+</ul>
+<h2>Comments</h2>
+<pre class="code"><code>-- A single-line comment
+
+{- A multi-line comment.
+   {- These can be nested. -}
+-}
+
+-- | A Haddock documentation comment for the next definition
+square x = x * x</code></pre>
+<div class="quiz"><h3>Exercise</h3><p>Complete the single-line comment syntax.</p>
+<pre><input id="q-syn" data-a="--" aria-label="Answer"> this is a comment</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="types" data-g="tut" data-t="Data Types"><div class="in">
+<h1>Haskell Data Types</h1>
+<p class="lead">Every value in Haskell has a type, known at compile time. You can ask GHCi for any type with <code>:t</code>.</p>
+<h2>Basic types</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Type</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>Int</code></td><td>Fixed-size integer (64-bit on GHC)</td><td><code>42</code></td></tr>
+<tr><td><code>Integer</code></td><td>Unbounded integer, never overflows</td><td><code>2 ^ 100</code></td></tr>
+<tr><td><code>Double</code></td><td>Double-precision floating point</td><td><code>3.14</code></td></tr>
+<tr><td><code>Float</code></td><td>Single-precision floating point</td><td><code>2.5</code></td></tr>
+<tr><td><code>Bool</code></td><td><code>True</code> or <code>False</code></td><td><code>3 > 2</code></td></tr>
+<tr><td><code>Char</code></td><td>A Unicode character, single quotes</td><td><code>'λ'</code></td></tr>
+<tr><td><code>String</code></td><td>A list of characters, <code>[Char]</code></td><td><code>"hi"</code></td></tr>
+</tbody></table></div>
+<h2>Type signatures</h2>
+<p>Write a type with <code>::</code>. Signatures are optional, but writing them for top-level functions is standard practice.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> 2 ^ 64 :: Integer
+ghci> 2 ^ 64 :: Int
+ghci> maxBound :: Int
+ghci> :t 3</code></pre>
+<pre class="out">18446744073709551616
+0
+9223372036854775807
+3 :: Num a => a</pre></div>
+<p>The last line shows that a number literal is <em>polymorphic</em>: <code>3</code> can be any numeric type <code>a</code>, as long as <code>a</code> is in the <code>Num</code> class.</p>
+<h2>No automatic conversion</h2>
+<p>Haskell never converts between numeric types silently. Use <code>fromIntegral</code> to turn an integral value into any numeric type.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>average :: [Double] -> Double
+average xs = sum xs / fromIntegral (length xs)
+
+ghci> average [1, 2, 3, 4]</code></pre>
+<pre class="out">2.5</pre></div>
+<div class="note"><b>Note</b><p><code>length</code> returns an <code>Int</code>, and <code>/</code> needs a fractional type, so <code>sum xs / length xs</code> is a type error. This is one of the most common beginner errors.</p></div>
+<div class="quiz"><h3>Exercise</h3><p>What is the type of a text value like <code>"hello"</code>?</p>
+<pre>name :: <input id="q-typ" data-a="String¦[Char]" aria-label="Answer">
+name = "hello"</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="functions" data-g="tut" data-t="Functions"><div class="in">
+<h1>Haskell Functions</h1>
+<p class="lead">Functions are the heart of Haskell. They are values: you can pass them around, return them, and build new ones from old ones.</p>
+<h2>Defining functions</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>square :: Int -> Int
+square x = x * x
+
+add :: Int -> Int -> Int
+add x y = x + y
+
+ghci> square 9
+ghci> add 3 4</code></pre>
+<pre class="out">81
+7</pre></div>
+<h2>Currying and partial application</h2>
+<p>The type <code>Int -> Int -> Int</code> really means <code>Int -> (Int -> Int)</code>: every function takes exactly one argument. Give it fewer arguments and you get a new function back.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>addThree :: Int -> Int
+addThree = add 3
+
+ghci> addThree 10
+ghci> map (add 100) [1, 2, 3]</code></pre>
+<pre class="out">13
+[101,102,103]</pre></div>
+<h2>Lambdas</h2>
+<p>An anonymous function starts with a backslash, which is meant to look like the Greek letter λ.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> (\x -> x * 2 + 1) 5
+ghci> map (\(a, b) -> a * b) [(1, 2), (3, 4)]</code></pre>
+<pre class="out">11
+[2,12]</pre></div>
+<h2>Operator sections</h2>
+<p>Put an operator in parentheses with one side filled in, and you get a function waiting for the other side.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> map (2^) [1, 2, 3]     -- 2 to the power of x
+ghci> map (^2) [1, 2, 3]     -- x to the power of 2
+ghci> filter (> 3) [1, 5, 2, 8]</code></pre>
+<pre class="out">[2,4,8]
+[1,4,9]
+[5,8]</pre></div>
+<h2>where and let</h2>
+<p><code>where</code> names helper values after the body; <code>let ... in</code> names them before an expression.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>cylinder :: Double -> Double -> Double
+cylinder r h =
+  let side = 2 * pi * r * h
+      top  = pi * r ^ 2
+  in  side + 2 * top
+
+circleInfo :: Double -> String
+circleInfo r = "area " ++ show a ++ ", circumference " ++ show c
+  where a = pi * r * r
+        c = 2 * pi * r
+
+ghci> cylinder 1 1</code></pre>
+<pre class="out">12.566370614359172</pre></div>
+<div class="quiz"><h3>Exercise</h3><p>Use partial application to make a function that adds 5.</p>
+<pre>addFive :: Int -> Int
+addFive = add <input id="q-fun" data-a="5" aria-label="Answer"></pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="conditions" data-g="tut" data-t="Conditions &amp; Guards"><div class="in">
+<h1>Haskell Conditions</h1>
+<p class="lead">In Haskell, <code>if</code> is an expression that always produces a value, so the <code>else</code> branch is required.</p>
+<h2>if then else</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>describe :: Int -> String
+describe n = if n > 0 then "positive" else "not positive"
+
+ghci> describe 5
+ghci> length (if True then "yes" else "no")</code></pre>
+<pre class="out">"positive"
+3</pre></div>
+<h2>Guards</h2>
+<p>Guards are a cleaner way to write many conditions. Each line starts with <code>|</code>, a condition, then <code>=</code>. <code>otherwise</code> is simply defined as <code>True</code>.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>grade :: Int -> Char
+grade n
+  | n >= 90   = 'A'
+  | n >= 80   = 'B'
+  | n >= 70   = 'C'
+  | otherwise = 'F'
+
+ghci> map grade [95, 83, 71, 40]</code></pre>
+<pre class="out">"ABCF"</pre></div>
+<h2>case expressions</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>sign :: Int -> String
+sign n = case compare n 0 of
+  LT -> "negative"
+  EQ -> "zero"
+  GT -> "positive"
+
+ghci> map sign [-3, 0, 8]</code></pre>
+<pre class="out">["negative","zero","positive"]</pre></div>
+<div class="quiz"><h3>Exercise</h3><p>Fill in the missing keyword.</p>
+<pre>check x = if x > 0 then "pos" <input id="q-con" data-a="else" aria-label="Answer"> "non-pos"</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="patterns" data-g="tut" data-t="Pattern Matching"><div class="in">
+<h1>Haskell Pattern Matching</h1>
+<p class="lead">Instead of testing a value with if-statements, you describe its shape. Haskell tries each equation from top to bottom and uses the first one that matches.</p>
+<h2>Matching values</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>isZero :: Int -> Bool
+isZero 0 = True
+isZero _ = False      -- _ matches anything
+
+ghci> (isZero 0, isZero 7)</code></pre>
+<pre class="out">(True,False)</pre></div>
+<h2>Matching lists</h2>
+<p>A list is either empty <code>[]</code>, or a first element joined to the rest with <code>:</code> (pronounced "cons").</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>count :: [a] -> String
+count []      = "empty"
+count [_]     = "one element"
+count (_:_:_) = "two or more"
+
+ghci> map count ["", "a", "abc"]</code></pre>
+<pre class="out">["empty","one element","two or more"]</pre></div>
+<h2>As-patterns</h2>
+<p><code>name@pattern</code> lets you match a shape and still keep a name for the whole value.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>firstLetter :: String -> String
+firstLetter ""         = "empty string"
+firstLetter all@(x:_)  = all ++ " starts with " ++ [x]
+
+ghci> firstLetter "Haskell"</code></pre>
+<pre class="out">"Haskell starts with H"</pre></div>
+<h2>Tuples in patterns</h2>
+<pre class="code"><code>addPair :: (Int, Int) -> Int
+addPair (a, b) = a + b</code></pre>
+<div class="note"><b>Tip</b><p>Compile with <code>-Wall</code>. GHC then warns you when your patterns miss a case, a check most languages can't do.</p></div>
+<div class="quiz"><h3>Exercise</h3><p>Complete the recursive length function.</p>
+<pre>len :: [a] -> Int
+len []     = 0
+len (_:xs) = 1 + len <input id="q-pat" data-a="xs" aria-label="Answer"></pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="lists" data-g="tut" data-t="Lists"><div class="in">
+<h1>Haskell Lists</h1>
+<p class="lead">Lists are the workhorse data structure. Every element must have the same type. They are singly linked lists, so adding to the front is fast and indexing is slow.</p>
+<h2>Building lists</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> [1, 2, 3]
+ghci> 0 : [1, 2, 3]
+ghci> [1, 2] ++ [3, 4]
+ghci> [1..5]
+ghci> [2, 4..10]
+ghci> ['a'..'e']</code></pre>
+<pre class="out">[1,2,3]
+[0,1,2,3]
+[1,2,3,4]
+[1,2,3,4,5]
+[2,4,6,8,10]
+"abcde"</pre></div>
+<h2>List comprehensions</h2>
+<p>Borrowed from set-builder notation in mathematics: <span class="tex" data-tex="\{\,x^2 \mid x \in \{1,\dots,10\},\ x \text{ even}\,\}">{ x² | x ∈ 1..10, x even }</span>.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> [x * x | x &lt;- [1..10], even x]
+ghci> [(x, y) | x &lt;- [1, 2], y &lt;- "ab"]
+ghci> [(a,b,c) | c &lt;- [1..20], b &lt;- [1..c], a &lt;- [1..b], a^2 + b^2 == c^2]</code></pre>
+<pre class="out">[4,16,36,64,100]
+[(1,'a'),(1,'b'),(2,'a'),(2,'b')]
+[(3,4,5),(6,8,10),(5,12,13),(9,12,15),(8,15,17),(12,16,20)]</pre></div>
+<h2>Common list functions</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> head [5, 6, 7]
+ghci> tail [5, 6, 7]
+ghci> take 2 [5, 6, 7]
+ghci> reverse "stressed"
+ghci> zip [1, 2, 3] "abc"
+ghci> 3 `elem` [1, 2, 3]
+ghci> [10, 20, 30] !! 1</code></pre>
+<pre class="out">5
+[6,7]
+[5,6]
+"desserts"
+[(1,'a'),(2,'b'),(3,'c')]
+True
+20</pre></div>
+<div class="note"><b>Warning</b><p><code>head []</code> and <code>tail []</code> crash at runtime. Prefer pattern matching, which forces you to handle the empty case. Recent GHC versions (9.8 and later) warn when you use them.</p></div>
+<div class="quiz"><h3>Exercise</h3><p>Complete the comprehension that doubles the numbers 1 to 5.</p>
+<pre>[x * 2 | x <input id="q-lst" data-a="&lt;-" aria-label="Answer"> [1..5]]</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="tuples" data-g="tut" data-t="Tuples"><div class="in">
+<h1>Haskell Tuples</h1>
+<p class="lead">A tuple groups a fixed number of values that may have different types. A list is "many of one type"; a tuple is "a few of any types".</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>person :: (String, Int, Bool)
+person = ("Ada", 36, True)
+
+ghci> fst ("x", 1)
+ghci> snd ("x", 1)
+ghci> zip3 [1, 2] "ab" [True, False]
+ghci> unzip [(1, 'a'), (2, 'b')]</code></pre>
+<pre class="out">"x"
+1
+[(1,'a',True),(2,'b',False)]
+([1,2],"ab")</pre></div>
+<div class="tbl"><table><thead><tr><th>List</th><th>Tuple</th></tr></thead><tbody>
+<tr><td>Any length, decided at runtime</td><td>Fixed length, part of the type</td></tr>
+<tr><td>All elements share one type</td><td>Each position has its own type</td></tr>
+<tr><td><code>[1, 2, 3] :: [Int]</code></td><td><code>(1, "a") :: (Int, String)</code></td></tr>
+</tbody></table></div>
+<p>The empty tuple <code>()</code> is called <em>unit</em>. It has exactly one value, also written <code>()</code>, and plays the role that <code>void</code> plays in C or Java.</p>
+</div></section>
+
+<section class="page" id="recursion" data-g="tut" data-t="Recursion"><div class="in">
+<h1>Haskell Recursion</h1>
+<p class="lead">Haskell has no <code>for</code> or <code>while</code> loops. Repetition is done with recursion, or with library functions like <code>map</code> and <code>foldr</code> that are built on it.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>factorial :: Integer -> Integer
+factorial 0 = 1
+factorial n = n * factorial (n - 1)
+
+ghci> factorial 25</code></pre>
+<pre class="out">15511210043330985984000000</pre></div>
+<p>Mathematically this is the definition <span class="tex" data-tex="n! = n \cdot (n-1)!,\quad 0! = 1">n! = n · (n−1)!, 0! = 1</span>, written almost word for word.</p>
+<h2>Recursion on lists</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>mySum :: [Int] -> Int
+mySum []     = 0
+mySum (x:xs) = x + mySum xs
+
+quicksort :: Ord a => [a] -> [a]
+quicksort []     = []
+quicksort (p:xs) = quicksort [x | x &lt;- xs, x &lt; p]
+                ++ [p]
+                ++ quicksort [x | x &lt;- xs, x >= p]
+
+ghci> mySum [1..100]
+ghci> quicksort [3, 1, 4, 1, 5, 9, 2, 6]</code></pre>
+<pre class="out">5050
+[1,1,2,3,4,5,6,9]</pre></div>
+<div class="note"><b>Note</b><p>This quicksort is a lovely demonstration, but it is not in-place and not fast. Use <code>Data.List.sort</code> (a merge sort) in real code.</p></div>
+</div></section>
+
+<section class="page" id="hof" data-g="tut" data-t="Higher-Order Functions"><div class="in">
+<h1>Haskell Higher-Order Functions</h1>
+<p class="lead">A higher-order function takes a function as an argument or returns one. They replace most loops.</p>
+<h2>map, filter, foldr</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> map (* 3) [1, 2, 3]
+ghci> filter odd [1..10]
+ghci> foldr (+) 0 [1..5]
+ghci> foldl (flip (:)) [] [1, 2, 3]
+ghci> zipWith (*) [1, 2, 3] [4, 5, 6]
+ghci> takeWhile (&lt; 20) (iterate (* 2) 1)</code></pre>
+<pre class="out">[3,6,9]
+[1,3,5,7,9]
+15
+[3,2,1]
+[4,10,18]
+[1,2,4,8,16]</pre></div>
+<p><code>foldr f z [a, b, c]</code> computes <span class="tex" data-tex="f\ a\ (f\ b\ (f\ c\ z))">f a (f b (f c z))</span>, while <code>foldl f z [a, b, c]</code> computes <span class="tex" data-tex="f\ (f\ (f\ z\ a)\ b)\ c">f (f (f z a) b) c</span>.</p>
+<h2>Composition with <code>.</code></h2>
+<p><code>(f . g) x</code> means <code>f (g x)</code>, just like <span class="tex" data-tex="(f \circ g)(x) = f(g(x))">(f ∘ g)(x) = f(g(x))</span> in mathematics.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>countEvens :: [Int] -> Int
+countEvens = length . filter even
+
+sumOfSquares :: [Int] -> Int
+sumOfSquares = sum . map (^ 2)
+
+ghci> countEvens [1..10]
+ghci> sumOfSquares [1, 2, 3]</code></pre>
+<pre class="out">5
+14</pre></div>
+<p>Defining a function without naming its argument, as above, is called <em>point-free style</em>.</p>
+<div class="quiz"><h3>Exercise</h3><p>Keep only the even numbers.</p>
+<pre>filter <input id="q-hof" data-a="even¦(\x -> x `mod` 2 == 0)" aria-label="Answer"> [1..10]</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="adt" data-g="tut" data-t="Custom Data Types"><div class="in">
+<h1>Haskell Custom Data Types</h1>
+<p class="lead">With <code>data</code> you define your own types: a value is one of several <em>constructors</em>, and each constructor can carry fields. These are called algebraic data types.</p>
+<h2>Sum types</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>data Shape = Circle Double
+           | Rect Double Double
+           deriving (Show, Eq)
+
+area :: Shape -> Double
+area (Circle r) = pi * r * r
+area (Rect w h) = w * h
+
+ghci> map area [Circle 1, Rect 2 3]</code></pre>
+<pre class="out">[3.141592653589793,6.0]</pre></div>
+<h2>Records</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>data Person = Person { name :: String, age :: Int }
+  deriving Show
+
+alice :: Person
+alice = Person { name = "Alice", age = 30 }
+
+ghci> name alice
+ghci> alice { age = 31 }     -- a new copy, alice is unchanged</code></pre>
+<pre class="out">"Alice"
+Person {name = "Alice", age = 31}</pre></div>
+<h2>Recursive and parameterised types</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>data Tree a = Leaf | Node (Tree a) a (Tree a)
+
+insert :: Ord a => a -> Tree a -> Tree a
+insert x Leaf = Node Leaf x Leaf
+insert x t@(Node l v r)
+  | x &lt; v     = Node (insert x l) v r
+  | x > v     = Node l v (insert x r)
+  | otherwise = t
+
+toList :: Tree a -> [a]
+toList Leaf         = []
+toList (Node l v r) = toList l ++ [v] ++ toList r
+
+ghci> toList (foldr insert Leaf [5, 2, 8, 1, 9])</code></pre>
+<pre class="out">[1,2,5,8,9]</pre></div>
+<h2>type and newtype</h2>
+<pre class="code"><code>type Name = String                 -- just another name, no new type
+newtype Meters = Meters Double     -- a distinct type, zero runtime cost</code></pre>
+<div class="quiz"><h3>Exercise</h3><p>Separate the constructors of a sum type.</p>
+<pre>data Answer = Yes <input id="q-adt" data-a="|" aria-label="Answer"> No</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="maybe" data-g="tut" data-t="Maybe &amp; Either"><div class="in">
+<h1>Haskell Maybe and Either</h1>
+<p class="lead">Haskell has no <code>null</code>. A value that might be missing has type <code>Maybe a</code>, and the compiler makes you handle the missing case.</p>
+<pre class="code"><code>data Maybe a    = Nothing | Just a
+data Either a b = Left a  | Right b</code></pre>
+<h2>Maybe</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>safeDiv :: Int -> Int -> Maybe Int
+safeDiv _ 0 = Nothing
+safeDiv x y = Just (x `div` y)
+
+ghci> safeDiv 10 2
+ghci> safeDiv 1 0
+ghci> lookup 2 [(1, "one"), (2, "two")]
+ghci> maybe 0 (+ 1) (Just 5)</code></pre>
+<pre class="out">Just 5
+Nothing
+Just "two"
+6</pre></div>
+<h2>Either</h2>
+<p><code>Either</code> carries an error message or a result. By convention <code>Left</code> is the failure and <code>Right</code> is the "right" answer.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>parseAge :: String -> Either String Int
+parseAge s = case reads s of
+  [(n, "")] | n >= 0 -> Right n
+  _                  -> Left ("not a valid age: " ++ s)
+
+ghci> parseAge "42"
+ghci> parseAge "abc"</code></pre>
+<pre class="out">Right 42
+Left "not a valid age: abc"</pre></div>
+<div class="quiz"><h3>Exercise</h3><p>Return the right value for an empty list.</p>
+<pre>safeHead :: [a] -> Maybe a
+safeHead []    = <input id="q-may" data-a="Nothing" aria-label="Answer">
+safeHead (x:_) = Just x</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="classes" data-g="tut" data-t="Type Classes"><div class="in">
+<h1>Haskell Type Classes</h1>
+<p class="lead">A type class describes a set of operations that a type supports. Think of it as an interface, but one you can add to any existing type after the fact.</p>
+<h2>Constraints in types</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> :t (+)
+ghci> :t (==)
+ghci> :t show</code></pre>
+<pre class="out">(+) :: Num a => a -> a -> a
+(==) :: Eq a => a -> a -> Bool
+show :: Show a => a -> String</pre></div>
+<p>Read <code>Num a =></code> as "for any type <code>a</code> that is an instance of <code>Num</code>".</p>
+<h2>Deriving instances</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>data Color = Red | Green | Blue
+  deriving (Show, Eq, Ord, Enum, Bounded)
+
+ghci> [minBound .. maxBound] :: [Color]
+ghci> succ Red
+ghci> Red &lt; Blue</code></pre>
+<pre class="out">[Red,Green,Blue]
+Green
+True</pre></div>
+<h2>Your own class</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>class Describable a where
+  describe :: a -> String
+  describe _ = "something"      -- default implementation
+
+instance Describable Bool where
+  describe True  = "yes"
+  describe False = "no"
+
+instance Describable Color      -- uses the default
+
+ghci> describe True
+ghci> describe Red</code></pre>
+<pre class="out">"yes"
+"something"</pre></div>
+<h2>Standard classes</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Class</th><th>Provides</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>Eq</code></td><td>Equality</td><td><code>== /=</code></td></tr>
+<tr><td><code>Ord</code></td><td>Ordering</td><td><code>&lt; compare max</code></td></tr>
+<tr><td><code>Show</code> / <code>Read</code></td><td>To and from strings</td><td><code>show read</code></td></tr>
+<tr><td><code>Enum</code> / <code>Bounded</code></td><td>Sequences, min and max values</td><td><code>succ [a..b] minBound</code></td></tr>
+<tr><td><code>Num</code></td><td>Arithmetic</td><td><code>+ - * negate abs</code></td></tr>
+<tr><td><code>Integral</code></td><td>Whole-number division</td><td><code>div mod quot rem</code></td></tr>
+<tr><td><code>Fractional</code> / <code>Floating</code></td><td>Real division, maths functions</td><td><code>/ sqrt sin **</code></td></tr>
+<tr><td><code>Semigroup</code> / <code>Monoid</code></td><td>Combining, with an empty value</td><td><code>&lt;&gt; mempty</code></td></tr>
+<tr><td><code>Functor</code></td><td>Mapping inside a structure</td><td><code>fmap &lt;$&gt;</code></td></tr>
+<tr><td><code>Foldable</code></td><td>Reducing a structure</td><td><code>foldr sum length</code></td></tr>
+<tr><td><code>Applicative</code> / <code>Monad</code></td><td>Sequencing computations</td><td><code>pure &lt;*&gt; &gt;&gt;=</code></td></tr>
+</tbody></table></div>
+<div class="quiz"><h3>Exercise</h3><p>Which class must <code>Color</code> derive so that GHCi can print it?</p>
+<pre>data Color = Red | Green | Blue deriving (<input id="q-cls" data-a="Show" aria-label="Answer">)</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="monads" data-g="tut" data-t="Functor, Applicative, Monad"><div class="in">
+<h1>Functor, Applicative and Monad</h1>
+<p class="lead">These three classes describe values in a context, such as a value that may be missing (<code>Maybe</code>), many values (lists), or a value produced by an action (<code>IO</code>).</p>
+<h2>Functor: apply a function inside</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> fmap (+ 1) (Just 3)
+ghci> fmap (+ 1) Nothing
+ghci> (+ 1) &lt;$> [1, 2, 3]</code></pre>
+<pre class="out">Just 4
+Nothing
+[2,3,4]</pre></div>
+<h2>Applicative: combine values in contexts</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> (+) &lt;$> Just 3 &lt;*> Just 4
+ghci> (+) &lt;$> Just 3 &lt;*> Nothing
+ghci> (+) &lt;$> [1, 2] &lt;*> [10, 20]
+ghci> pure 5 :: Maybe Int</code></pre>
+<pre class="out">Just 7
+Nothing
+[11,21,12,22]
+Just 5</pre></div>
+<h2>Monad: chain steps that depend on earlier results</h2>
+<p><code>>>=</code> (pronounced "bind") feeds the result of one step into a function that produces the next step. <code>do</code> notation is a friendlier way to write chains of <code>>>=</code>.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>safeDiv :: Int -> Int -> Maybe Int
+safeDiv _ 0 = Nothing
+safeDiv x y = Just (x `div` y)
+
+calc :: Int -> Int -> Int -> Maybe Int
+calc a b c = do
+  x &lt;- safeDiv a b
+  y &lt;- safeDiv x c
+  return (x + y)
+
+ghci> Just 10 >>= \x -> safeDiv x 2
+ghci> calc 100 5 2
+ghci> calc 100 0 2</code></pre>
+<pre class="out">Just 5
+Just 30
+Nothing</pre></div>
+<p>The same <code>do</code> syntax works for lists, where each <code>&lt;-</code> tries every element:</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>pairs :: [(Int, Char)]
+pairs = do
+  n &lt;- [1, 2]
+  c &lt;- "ab"
+  return (n, c)
+
+ghci> pairs</code></pre>
+<pre class="out">[(1,'a'),(1,'b'),(2,'a'),(2,'b')]</pre></div>
+<h2>The laws</h2>
+<p>Every instance is expected to obey these equations, which is what lets you refactor code that uses them safely.</p>
+<div class="note"><b>Functor laws</b>
+<div class="tex" data-tex="\mathrm{fmap}\ \mathrm{id} = \mathrm{id} \qquad \mathrm{fmap}\ (f \circ g) = \mathrm{fmap}\ f \circ \mathrm{fmap}\ g">fmap id = id; fmap (f . g) = fmap f . fmap g</div>
+<b>Monad laws</b>
+<div class="tex" data-tex="\begin{aligned}\mathrm{return}\ a \mathbin{>\!\!>\!\!=} f &amp;\equiv f\ a\\ m \mathbin{>\!\!>\!\!=} \mathrm{return} &amp;\equiv m\\ (m \mathbin{>\!\!>\!\!=} f) \mathbin{>\!\!>\!\!=} g &amp;\equiv m \mathbin{>\!\!>\!\!=} (\lambda x \to f\ x \mathbin{>\!\!>\!\!=} g)\end{aligned}">return a >>= f = f a; m >>= return = m; (m >>= f) >>= g = m >>= (\x -> f x >>= g)</div></div>
+<div class="quiz"><h3>Exercise</h3><p>Bind the result of an IO action to a name inside <code>do</code>.</p>
+<pre>main = do
+  line <input id="q-mon" data-a="&lt;-" aria-label="Answer"> getLine
+  putStrLn line</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="io" data-g="tut" data-t="Input &amp; Output"><div class="in">
+<h1>Haskell Input and Output</h1>
+<p class="lead">Side effects live in the <code>IO</code> type. A function of type <code>String -> Int</code> can never read a file; a value of type <code>IO String</code> is an action that, when run, produces a string.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>main :: IO ()
+main = do
+  putStrLn "What is your name?"
+  name &lt;- getLine
+  let greeting = "Hello, " ++ name ++ "!"
+  putStrLn greeting</code></pre>
+<pre class="out">What is your name?
+Ada
+Hello, Ada!</pre></div>
+<h2>Useful IO functions</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Function</th><th>Type</th><th>Does</th></tr></thead><tbody>
+<tr><td><code>putStrLn</code></td><td><code>String -> IO ()</code></td><td>Print a line</td></tr>
+<tr><td><code>print</code></td><td><code>Show a => a -> IO ()</code></td><td>Print any showable value</td></tr>
+<tr><td><code>getLine</code></td><td><code>IO String</code></td><td>Read one line</td></tr>
+<tr><td><code>getContents</code></td><td><code>IO String</code></td><td>Read all of standard input, lazily</td></tr>
+<tr><td><code>readFile</code></td><td><code>FilePath -> IO String</code></td><td>Read a file</td></tr>
+<tr><td><code>writeFile</code></td><td><code>FilePath -> String -> IO ()</code></td><td>Write a file</td></tr>
+<tr><td><code>mapM_</code></td><td><code>(a -> IO b) -> [a] -> IO ()</code></td><td>Run an action for each element</td></tr>
+</tbody></table></div>
+<div class="ex"><h3>Example: sum numbers from input</h3>
+<pre class="code"><code>main :: IO ()
+main = do
+  contents &lt;- getContents
+  let nums = map read (lines contents) :: [Int]
+  print (sum nums)
+  mapM_ print (take 2 nums)</code></pre>
+<pre class="out">-- with input lines 4, 5, 6
+15
+4
+5</pre></div>
+<div class="note"><b>Note</b><p>Use <code>&lt;-</code> to take the result out of an IO action, and <code>let</code> for ordinary pure values inside a <code>do</code> block.</p></div>
+</div></section>
+
+<section class="page" id="modules" data-g="tut" data-t="Modules"><div class="in">
+<h1>Haskell Modules</h1>
+<p class="lead">The <code>Prelude</code> is imported automatically. Everything else comes in through <code>import</code>.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>import Data.List (sort, nub, group)
+import qualified Data.Map as Map
+import Data.Char (toUpper)
+
+ghci> nub [1, 1, 2, 3, 2]
+ghci> map (\g -> (head g, length g)) . group . sort $ "mississippi"
+ghci> map toUpper "shout"</code></pre>
+<pre class="out">[1,2,3]
+[('i',4),('m',1),('p',2),('s',4)]
+"SHOUT"</pre></div>
+<h2>Data.Map</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> let m = Map.fromList [("a", 1), ("b", 2)]
+ghci> Map.lookup "a" m
+ghci> Map.insertWith (+) "a" 10 m</code></pre>
+<pre class="out">Just 1
+fromList [("a",11),("b",2)]</pre></div>
+<h2>Writing a module</h2>
+<pre class="code"><code>module Geometry (Shape(..), area) where   -- export list
+
+data Shape = Circle Double | Rect Double Double
+
+area :: Shape -> Double
+area (Circle r) = pi * r * r
+area (Rect w h) = w * h</code></pre>
+<div class="note"><b>Note</b><p><code>Data.Map</code> lives in the <code>containers</code> package. It ships with GHC, but in a Cabal project you list <code>containers</code> under <code>build-depends</code>.</p></div>
+</div></section>
+
+<section class="page" id="laziness" data-g="tut" data-t="Laziness"><div class="in">
+<h1>Haskell Laziness</h1>
+<p class="lead">Haskell evaluates an expression only when its value is needed. Unevaluated expressions are stored as <em>thunks</em>. This makes infinite data structures perfectly normal.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>fibs :: [Integer]
+fibs = 0 : 1 : zipWith (+) fibs (tail fibs)
+
+primes :: [Int]
+primes = sieve [2..]
+  where sieve (p:xs) = p : sieve [x | x &lt;- xs, x `mod` p /= 0]
+
+ghci> take 5 [1..]
+ghci> take 10 fibs
+ghci> take 10 primes
+ghci> takeWhile (&lt; 40) (map (^ 2) [1..])</code></pre>
+<pre class="out">[1,2,3,4,5]
+[0,1,1,2,3,5,8,13,21,34]
+[2,3,5,7,11,13,17,19,23,29]
+[1,4,9,16,25,36]</pre></div>
+<h2>Values that are never used are never computed</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> fst (1, undefined)
+ghci> length [undefined, undefined]
+ghci> let x = error "boom" in 5</code></pre>
+<pre class="out">1
+2
+5</pre></div>
+<h2>Forcing evaluation</h2>
+<p>Laziness can build up long chains of thunks. <code>foldl</code> is the classic example: prefer <code>foldl'</code> from <code>Data.List</code>, which evaluates the accumulator at each step. You can also force a value with <code>seq</code> or the strict application operator <code>$!</code>.</p>
+<pre class="code"><code>import Data.List (foldl')
+
+total = foldl' (+) 0 [1..10000000]   -- constant memory</code></pre>
+</div></section>
+
+<!-- ===================== OPERATORS ===================== -->
+<section class="page" id="ops" data-g="ops" data-t="Operators Overview"><div class="in">
+<h1>Haskell Operators</h1>
+<p class="lead">In Haskell an operator is just a function whose name is made of symbols. You can use any operator as a normal function by wrapping it in parentheses, and any function as an operator by wrapping it in backticks.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> 2 + 3
+ghci> (+) 2 3          -- operator used as a prefix function
+ghci> 10 `div` 3       -- function used as an infix operator
+ghci> foldr (+) 0 [1, 2, 3]</code></pre>
+<pre class="out">5
+5
+3
+6</pre></div>
+<h2>Arithmetic</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>+ - *</code></td><td>Add, subtract, multiply (any <code>Num</code>)</td><td><code>6 * 7</code></td><td><code>42</code></td></tr>
+<tr><td><code>/</code></td><td>Division, fractional types only</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+<tr><td><code>`div`</code></td><td>Integer division, rounds toward −∞</td><td><code>(-7) `div` 2</code></td><td><code>-4</code></td></tr>
+<tr><td><code>`mod`</code></td><td>Modulus, sign follows the divisor</td><td><code>(-7) `mod` 2</code></td><td><code>1</code></td></tr>
+<tr><td><code>`quot`</code></td><td>Integer division, rounds toward 0</td><td><code>(-7) `quot` 2</code></td><td><code>-3</code></td></tr>
+<tr><td><code>`rem`</code></td><td>Remainder, sign follows the dividend</td><td><code>(-7) `rem` 2</code></td><td><code>-1</code></td></tr>
+<tr><td><code>^</code></td><td>Power, non-negative integral exponent</td><td><code>2 ^ 10</code></td><td><code>1024</code></td></tr>
+<tr><td><code>^^</code></td><td>Power, fractional base, any integral exponent</td><td><code>2 ^^ (-1)</code></td><td><code>0.5</code></td></tr>
+<tr><td><code>**</code></td><td>Power, floating base and exponent</td><td><code>2 ** 0.5</code></td><td><code>1.4142135623730951</code></td></tr>
+</tbody></table></div>
+<h2>Comparison and logic</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>==</code></td><td>Equal</td><td><code>3 == 3</code></td><td><code>True</code></td></tr>
+<tr><td><code>/=</code></td><td>Not equal</td><td><code>3 /= 4</code></td><td><code>True</code></td></tr>
+<tr><td><code>&lt; &lt;= > >=</code></td><td>Ordering</td><td><code>"apple" &lt; "banana"</code></td><td><code>True</code></td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>Logical and (short-circuits)</td><td><code>True &amp;&amp; False</code></td><td><code>False</code></td></tr>
+<tr><td><code>||</code></td><td>Logical or (short-circuits)</td><td><code>False || True</code></td><td><code>True</code></td></tr>
+<tr><td><code>not</code></td><td>Logical not, a function, not an operator</td><td><code>not True</code></td><td><code>False</code></td></tr>
+</tbody></table></div>
+<h2>Lists</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>:</code></td><td>Cons: add an element to the front</td><td><code>1 : [2, 3]</code></td><td><code>[1,2,3]</code></td></tr>
+<tr><td><code>++</code></td><td>Append two lists (and strings)</td><td><code>"ab" ++ "cd"</code></td><td><code>"abcd"</code></td></tr>
+<tr><td><code>!!</code></td><td>Index, starting at 0, O(n)</td><td><code>"abc" !! 1</code></td><td><code>'b'</code></td></tr>
+<tr><td><code>\\</code></td><td>List difference (<code>Data.List</code>)</td><td><code>[1,2,3,4] \\ [2,4]</code></td><td><code>[1,3]</code></td></tr>
+<tr><td><code>`elem`</code></td><td>Membership</td><td><code>3 `elem` [1,2,3]</code></td><td><code>True</code></td></tr>
+</tbody></table></div>
+<h2>Functions</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>.</code></td><td>Composition: <code>(f . g) x = f (g x)</code></td><td><code>(show . (* 2)) 21</code></td><td><code>"42"</code></td></tr>
+<tr><td><code>$</code></td><td>Application with lowest precedence, saves parentheses</td><td><code>sum $ map (* 2) [1, 2]</code></td><td><code>6</code></td></tr>
+<tr><td><code>&amp;</code></td><td>Reverse application, pipe forward (<code>Data.Function</code>)</td><td><code>[1, 2, 3] &amp; map (* 2) &amp; sum</code></td><td><code>12</code></td></tr>
+<tr><td><code>$!</code></td><td>Strict application: evaluate the argument first</td><td><code>f $! x</code></td><td></td></tr>
+<tr><td><code>`on`</code></td><td>Apply a binary function after a projection (<code>Data.Function</code>)</td><td><code>((==) `on` length) "ab" "cd"</code></td><td><code>True</code></td></tr>
+</tbody></table></div>
+<h2>Functor, Applicative, Monad, Monoid</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>&lt;$></code></td><td><code>fmap</code> as an operator</td><td><code>(+ 1) &lt;$> Just 1</code></td><td><code>Just 2</code></td></tr>
+<tr><td><code>&lt;&amp;></code></td><td>Flipped <code>&lt;$></code> (<code>Data.Functor</code>)</td><td><code>Just 1 &lt;&amp;> (+ 1)</code></td><td><code>Just 2</code></td></tr>
+<tr><td><code>&lt;$</code></td><td>Replace the contents with a constant</td><td><code>0 &lt;$ Just 'x'</code></td><td><code>Just 0</code></td></tr>
+<tr><td><code>&lt;*></code></td><td>Apply a wrapped function to a wrapped value</td><td><code>Just (+ 3) &lt;*> Just 4</code></td><td><code>Just 7</code></td></tr>
+<tr><td><code>*></code> / <code>&lt;*</code></td><td>Sequence, keep the right / left result</td><td><code>Just 1 *> Just 2</code></td><td><code>Just 2</code></td></tr>
+<tr><td><code>>>=</code></td><td>Bind: feed a result into the next step</td><td><code>Just 4 >>= safeDiv 12</code></td><td><code>Just 3</code></td></tr>
+<tr><td><code>=&lt;&lt;</code></td><td>Bind with arguments flipped</td><td><code>safeDiv 12 =&lt;&lt; Just 4</code></td><td><code>Just 3</code></td></tr>
+<tr><td><code>>></code></td><td>Sequence, discard the first result</td><td><code>putStr "a" >> putStr "b"</code></td><td>prints <code>ab</code></td></tr>
+<tr><td><code>>=></code> / <code>&lt;=&lt;</code></td><td>Compose monadic functions (<code>Control.Monad</code>)</td><td><code>(safeDiv 100 >=> safeDiv 50) 5</code></td><td><code>Just 2</code></td></tr>
+<tr><td><code>&lt;|></code></td><td>Choice: first success (<code>Control.Applicative</code>)</td><td><code>Nothing &lt;|> Just 3</code></td><td><code>Just 3</code></td></tr>
+<tr><td><code>&lt;></code></td><td>Combine two values of a <code>Semigroup</code></td><td><code>"ab" &lt;> "cd"</code></td><td><code>"abcd"</code></td></tr>
+</tbody></table></div>
+<h2>Bits</h2>
+<p>Bitwise operations are not in the Prelude. Import <code>Data.Bits</code>:</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>import Data.Bits
+
+ghci> 5 .&amp;. 3
+ghci> 5 .|. 3
+ghci> xor 5 3
+ghci> shiftL 1 4</code></pre>
+<pre class="out">1
+7
+6
+16</pre></div>
+<div class="quiz"><h3>Exercise</h3><p>Write the "not equal" operator.</p>
+<pre>different x y = x <input id="q-ops" data-a="/=" aria-label="Answer"> y</pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--ex);border-radius:12px;padding:16px 18px}
+.card .sym{font:600 30px "Source Code Pro",monospace;color:var(--p2);line-height:1.1}
+.card p{margin:8px 0 0;font-size:16px}
+.card .el{color:var(--mut)}
+.card .hs b{color:var(--acc)}
+</style>
+<section class="page" id="ops-compare" data-g="ops" data-t="Haskell vs Other Languages"><div class="in">
+<h1>Haskell Operators vs Other Languages</h1>
+<p class="lead">Many symbols you know from Python, JavaScript, C or Java exist in Haskell with a completely different meaning. Others don't exist at all.</p>
+<h2>Same symbol, different meaning</h2>
+<div class="cards">
+<div class="card"><div class="sym">^</div><p class="el">Elsewhere: bitwise XOR.</p><p class="hs"><b>Haskell:</b> exponentiation, <code>2 ^ 10 = 1024</code>. XOR is <code>xor</code> from <code>Data.Bits</code>.</p></div>
+<div class="card"><div class="sym">!=</div><p class="el">Elsewhere: not equal.</p><p class="hs"><b>Haskell:</b> does not exist. Not equal is <code>/=</code>, styled after the mathematical ≠.</p></div>
+<div class="card"><div class="sym">!</div><p class="el">Elsewhere: logical not.</p><p class="hs"><b>Haskell:</b> use the function <code>not</code>. <code>!</code> marks strict fields (<code>data P = P !Int</code>) and is the lookup operator in <code>Data.Map</code>.</p></div>
+<div class="card"><div class="sym">++</div><p class="el">Elsewhere: increment.</p><p class="hs"><b>Haskell:</b> list and string concatenation. There is no increment; values are immutable, so write <code>x + 1</code>.</p></div>
+<div class="card"><div class="sym">.</div><p class="el">Elsewhere: member access, <code>obj.field</code>.</p><p class="hs"><b>Haskell:</b> function composition. Fields are accessed with functions: <code>name person</code>.</p></div>
+<div class="card"><div class="sym">%</div><p class="el">Elsewhere: remainder.</p><p class="hs"><b>Haskell:</b> builds an exact fraction in <code>Data.Ratio</code>: <code>3 % 4</code>. Remainder is <code>mod</code> or <code>rem</code>.</p></div>
+<div class="card"><div class="sym">/</div><p class="el">C and Java: integer division on ints.</p><p class="hs"><b>Haskell:</b> only for fractional types. <code>(7 :: Int) / 2</code> is a type error; use <code>div</code>.</p></div>
+<div class="card"><div class="sym">$</div><p class="el">Elsewhere: part of names, jQuery, shell variables.</p><p class="hs"><b>Haskell:</b> function application with the lowest precedence: <code>f $ g x</code> means <code>f (g x)</code>.</p></div>
+<div class="card"><div class="sym">&amp; |</div><p class="el">Elsewhere: bitwise and, or.</p><p class="hs"><b>Haskell:</b> <code>&amp;</code> pipes a value into a function; <code>|</code> starts guards and separates constructors. Bitwise is <code>.&amp;.</code> and <code>.|.</code>.</p></div>
+<div class="card"><div class="sym">>></div><p class="el">Elsewhere: right shift.</p><p class="hs"><b>Haskell:</b> sequence two monadic actions. Shifts are <code>shiftR</code> and <code>shiftL</code>.</p></div>
+<div class="card"><div class="sym">&lt;></div><p class="el">SQL, old Python 2: not equal.</p><p class="hs"><b>Haskell:</b> the <code>Semigroup</code> append, which combines strings, lists, maps and more.</p></div>
+<div class="card"><div class="sym">=</div><p class="el">Elsewhere: assignment, can be repeated.</p><p class="hs"><b>Haskell:</b> a definition, an equation that holds forever. Defining a name twice in one scope is an error.</p></div>
+<div class="card"><div class="sym">--</div><p class="el">C, Java, JavaScript: decrement.</p><p class="hs"><b>Haskell:</b> starts a comment, like <code>//</code>.</p></div>
+<div class="card"><div class="sym">::</div><p class="el">C++: scope resolution.</p><p class="hs"><b>Haskell:</b> "has type", as in <code>x :: Int</code>.</p></div>
+<div class="card"><div class="sym">\</div><p class="el">Elsewhere: escape character.</p><p class="hs"><b>Haskell:</b> starts a lambda, <code>\x -> x + 1</code>. It still escapes inside strings.</p></div>
+<div class="card"><div class="sym">~</div><p class="el">Elsewhere: bitwise not.</p><p class="hs"><b>Haskell:</b> lazy (irrefutable) pattern, or type equality in constraints. Bitwise not is <code>complement</code>.</p></div>
+</div>
+<h2>Side-by-side table</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Operation</th><th>Haskell</th><th>Python</th><th>JavaScript</th><th>C / Java</th></tr></thead><tbody>
+<tr><td>Not equal</td><td><code>a /= b</code></td><td><code>a != b</code></td><td><code>a !== b</code></td><td><code>a != b</code></td></tr>
+<tr><td>Logical not</td><td><code>not x</code></td><td><code>not x</code></td><td><code>!x</code></td><td><code>!x</code></td></tr>
+<tr><td>And / or</td><td><code>&amp;&amp;</code> <code>||</code></td><td><code>and</code> <code>or</code></td><td><code>&amp;&amp;</code> <code>||</code></td><td><code>&amp;&amp;</code> <code>||</code></td></tr>
+<tr><td>Integer division</td><td><code>a `div` b</code></td><td><code>a // b</code></td><td><code>Math.floor(a / b)</code></td><td><code>a / b</code> on ints</td></tr>
+<tr><td>Remainder</td><td><code>mod</code> or <code>rem</code></td><td><code>%</code> (sign of divisor)</td><td><code>%</code> (sign of dividend)</td><td><code>%</code> (sign of dividend)</td></tr>
+<tr><td>Power</td><td><code>^</code> <code>^^</code> <code>**</code></td><td><code>**</code></td><td><code>**</code></td><td><code>Math.pow(a, b)</code> / <code>pow</code></td></tr>
+<tr><td>Bitwise and / or / xor</td><td><code>.&amp;.</code> <code>.|.</code> <code>xor</code></td><td><code>&amp;</code> <code>|</code> <code>^</code></td><td><code>&amp;</code> <code>|</code> <code>^</code></td><td><code>&amp;</code> <code>|</code> <code>^</code></td></tr>
+<tr><td>Shifts</td><td><code>shiftL</code> <code>shiftR</code></td><td><code>&lt;&lt;</code> <code>>></code></td><td><code>&lt;&lt;</code> <code>>></code></td><td><code>&lt;&lt;</code> <code>>></code></td></tr>
+<tr><td>Concatenate strings</td><td><code>++</code> or <code>&lt;></code></td><td><code>+</code></td><td><code>+</code></td><td><code>+</code> (Java), <code>strcat</code> (C)</td></tr>
+<tr><td>Prepend to a list</td><td><code>x : xs</code></td><td><code>[x] + xs</code></td><td><code>[x, ...xs]</code></td><td>no direct equivalent</td></tr>
+<tr><td>Index a list</td><td><code>xs !! i</code></td><td><code>xs[i]</code></td><td><code>xs[i]</code></td><td><code>xs[i]</code></td></tr>
+<tr><td>Call a function</td><td><code>f x y</code></td><td><code>f(x, y)</code></td><td><code>f(x, y)</code></td><td><code>f(x, y)</code></td></tr>
+<tr><td>Anonymous function</td><td><code>\x -> x + 1</code></td><td><code>lambda x: x + 1</code></td><td><code>x => x + 1</code></td><td><code>x -> x + 1</code> (Java)</td></tr>
+<tr><td>Conditional expression</td><td><code>if c then a else b</code></td><td><code>a if c else b</code></td><td><code>c ? a : b</code></td><td><code>c ? a : b</code></td></tr>
+<tr><td>Compose functions</td><td><code>f . g</code></td><td>none built in</td><td>none built in</td><td>none built in</td></tr>
+<tr><td>Assignment</td><td>none; <code>x = 5</code> defines once</td><td><code>x = 5</code></td><td><code>x = 5</code></td><td><code>x = 5;</code></td></tr>
+<tr><td>Increment</td><td><code>x + 1</code> (new value)</td><td><code>x += 1</code></td><td><code>x++</code></td><td><code>x++</code></td></tr>
+<tr><td>Type annotation</td><td><code>x :: Int</code></td><td><code>x: int</code></td><td>none (TypeScript: <code>x: number</code>)</td><td><code>int x</code></td></tr>
+<tr><td>Line comment</td><td><code>--</code></td><td><code>#</code></td><td><code>//</code></td><td><code>//</code></td></tr>
+</tbody></table></div>
+<div class="note"><b>Remember</b><p><code>==</code> needs both sides to have the same type. <code>1 == "1"</code> is not <code>False</code>, it is a compile error. Haskell never coerces types behind your back.</p></div>
+</div></section>
+
+<style>
+.lad{display:grid;gap:6px;margin:18px 0}
+.rung{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:stretch}
+.rung>b{display:grid;place-items:center;background:var(--p);color:#fff;border-radius:8px;font-size:20px}
+.trk{border-radius:8px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:linear-gradient(to right,var(--tint) var(--w),var(--side) var(--w))}
+.trk code{font-size:17px;font-weight:600;background:none;padding:0}
+.trk .as{font-size:14px;color:var(--mut);font-weight:600}
+.trk .gp{display:inline-flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.rung.top>b{background:var(--acc)}
+</style>
+<section class="page" id="ops-precedence" data-g="ops" data-t="Precedence &amp; Fixity"><div class="in">
+<h1>Operator Precedence and Fixity</h1>
+<p class="lead">Every operator has a precedence from 0 (binds loosest) to 9 (binds tightest) and an associativity: left (<code>infixl</code>), right (<code>infixr</code>) or none (<code>infix</code>). Ordinary function application beats them all.</p>
+<div class="lad" aria-label="Precedence ladder from tightest to loosest">
+<div class="rung top" style="--w:100%"><b>10</b><div class="trk"><span class="gp"><span class="as">function application</span><code>f x y</code></span><span class="as">always binds tightest</span></div></div>
+<div class="rung" style="--w:95%"><b>9</b><div class="trk"><span class="gp"><span class="as">infixr</span><code>.</code></span><span class="gp"><span class="as">infixl</span><code>!!</code></span></div></div>
+<div class="rung" style="--w:85%"><b>8</b><div class="trk"><span class="gp"><span class="as">infixr</span><code>^</code><code>^^</code><code>**</code></span><span class="gp"><span class="as">infixl</span><code>`shiftL`</code><code>`shiftR`</code></span></div></div>
+<div class="rung" style="--w:75%"><b>7</b><div class="trk"><span class="gp"><span class="as">infixl</span><code>*</code><code>/</code><code>`div`</code><code>`mod`</code><code>`quot`</code><code>`rem`</code><code>.&amp;.</code></span></div></div>
+<div class="rung" style="--w:65%"><b>6</b><div class="trk"><span class="gp"><span class="as">infixl</span><code>+</code><code>-</code><code>`xor`</code></span><span class="gp"><span class="as">infixr</span><code>&lt;></code></span></div></div>
+<div class="rung" style="--w:55%"><b>5</b><div class="trk"><span class="gp"><span class="as">infixr</span><code>:</code><code>++</code></span><span class="gp"><span class="as">infixl</span><code>.|.</code></span><span class="gp"><span class="as">infix</span><code>\\</code></span></div></div>
+<div class="rung" style="--w:45%"><b>4</b><div class="trk"><span class="gp"><span class="as">infix</span><code>==</code><code>/=</code><code>&lt;</code><code>&lt;=</code><code>></code><code>>=</code><code>`elem`</code></span><span class="gp"><span class="as">infixl</span><code>&lt;$></code><code>&lt;$</code><code>&lt;*></code><code>*></code><code>&lt;*</code></span></div></div>
+<div class="rung" style="--w:35%"><b>3</b><div class="trk"><span class="gp"><span class="as">infixr</span><code>&amp;&amp;</code></span><span class="gp"><span class="as">infixl</span><code>&lt;|></code></span></div></div>
+<div class="rung" style="--w:25%"><b>2</b><div class="trk"><span class="gp"><span class="as">infixr</span><code>||</code></span></div></div>
+<div class="rung" style="--w:15%"><b>1</b><div class="trk"><span class="gp"><span class="as">infixl</span><code>>></code><code>>>=</code><code>&amp;</code><code>&lt;&amp;></code></span><span class="gp"><span class="as">infixr</span><code>=&lt;&lt;</code><code>>=></code><code>&lt;=&lt;</code></span></div></div>
+<div class="rung" style="--w:5%"><b>0</b><div class="trk"><span class="gp"><span class="as">infixr</span><code>$</code><code>$!</code><code>`seq`</code></span><span class="gp"><span class="as">infixl</span><code>`on`</code></span></div></div>
+</div>
+<p>An operator or backticked function with no fixity declaration defaults to <code>infixl 9</code>. You can ask GHCi for any fixity with <code>:i</code>, for example <code>:i +</code> prints <code>infixl 6 +</code>.</p>
+<h2>How expressions are grouped</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>You write</th><th>Haskell reads</th><th>Value</th><th>Why</th></tr></thead><tbody>
+<tr><td><code>1 + 2 * 3 ^ 2</code></td><td><code>1 + (2 * (3 ^ 2))</code></td><td><code>19</code></td><td>8 beats 7 beats 6</td></tr>
+<tr><td><code>2 ^ 3 ^ 2</code></td><td><code>2 ^ (3 ^ 2)</code></td><td><code>512</code></td><td><code>^</code> is right-associative</td></tr>
+<tr><td><code>10 - 2 - 3</code></td><td><code>(10 - 2) - 3</code></td><td><code>5</code></td><td><code>-</code> is left-associative</td></tr>
+<tr><td><code>succ 2 * 10</code></td><td><code>(succ 2) * 10</code></td><td><code>30</code></td><td>application beats every operator</td></tr>
+<tr><td><code>show 1 ++ "x"</code></td><td><code>(show 1) ++ "x"</code></td><td><code>"1x"</code></td><td>application beats every operator</td></tr>
+<tr><td><code>1 : 2 : []</code></td><td><code>1 : (2 : [])</code></td><td><code>[1,2]</code></td><td><code>:</code> is right-associative</td></tr>
+<tr><td><code>f . g $ x</code></td><td><code>(f . g) $ x</code></td><td><code>f (g x)</code></td><td><code>.</code> is 9, <code>$</code> is 0</td></tr>
+<tr><td><code>a == b == c</code></td><td>parse error</td><td></td><td><code>==</code> is non-associative</td></tr>
+<tr><td><code>x > 0 &amp;&amp; x &lt; 10</code></td><td><code>(x > 0) &amp;&amp; (x &lt; 10)</code></td><td></td><td>4 beats 3</td></tr>
+</tbody></table></div>
+<div class="quiz"><h3>Exercise</h3><p>What does <code>2 ^ 3 ^ 2</code> evaluate to?</p>
+<pre>2 ^ 3 ^ 2  ==  <input id="q-pre" data-a="512" aria-label="Answer"></pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="ops-custom" data-g="ops" data-t="Define Your Own Operators"><div class="in">
+<h1>Define Your Own Operators</h1>
+<p class="lead">Unlike most languages, Haskell lets you invent brand new operators, and choose their precedence and associativity.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>infixl 6 |+|
+
+(|+|) :: (Int, Int) -> (Int, Int) -> (Int, Int)
+(a, b) |+| (c, d) = (a + c, b + d)
+
+ghci> (1, 2) |+| (3, 4) |+| (5, 6)</code></pre>
+<pre class="out">(9,12)</pre></div>
+<h2>Rules for operator names</h2>
+<ul>
+<li>Build them from these symbols: <code>! # $ % &amp; * + . / &lt; = > ? @ \ ^ | - ~ :</code> plus Unicode symbols.</li>
+<li>Operators that start with <code>:</code> are data constructors, such as <code>:|</code> in <code>Data.List.NonEmpty</code>.</li>
+<li>Reserved, so you can't define them: <code>..</code> <code>:</code> <code>::</code> <code>=</code> <code>\</code> <code>|</code> <code>&lt;-</code> <code>-></code> <code>@</code> <code>~</code> <code>=></code></li>
+<li>An operator name starting with <code>--</code> made only of dashes is a comment, so <code>--></code> is a valid operator but <code>---</code> is a comment.</li>
+</ul>
+<h2>Backticks and fixity for named functions</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>infixr 5 `append`
+
+append :: [a] -> [a] -> [a]
+append xs ys = foldr (:) ys xs
+
+ghci> [1] `append` [2] `append` [3]</code></pre>
+<pre class="out">[1,2,3]</pre></div>
+<h2>Operators as constructors</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>infixr 5 :>
+data Stream a = a :> Stream a
+
+ones :: Stream Int
+ones = 1 :> ones
+
+headS :: Stream a -> a
+headS (x :> _) = x
+
+ghci> headS ones</code></pre>
+<pre class="out">1</pre></div>
+<div class="note"><b>Style tip</b><p>Custom operators are powerful but can make code cryptic. Libraries usually provide a named function alongside each operator, such as <code>fmap</code> for <code>&lt;$></code> and <code>mappend</code> for <code>&lt;></code>.</p></div>
+<div class="quiz"><h3>Exercise</h3><p>Declare <code>&lt;+></code> as left-associative with precedence 6.</p>
+<pre><input id="q-cus" data-a="infixl" aria-label="Answer"> 6 &lt;+></pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<section class="page" id="ops-syntax" data-g="ops" data-t="Symbols That Aren't Operators"><div class="in">
+<h1>Symbols That Aren't Operators</h1>
+<p class="lead">Some symbols are part of Haskell's grammar. You can't redefine them, and many have several jobs depending on where they appear.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>::</code></td><td>Has type</td><td><code>n :: Int</code></td></tr>
+<tr><td><code>-></code></td><td>Function type; lambda body; case branch</td><td><code>Int -> Bool</code>, <code>\x -> x</code></td></tr>
+<tr><td><code>&lt;-</code></td><td>Bind a result in <code>do</code>; generator in a comprehension</td><td><code>line &lt;- getLine</code></td></tr>
+<tr><td><code>=></code></td><td>Separates class constraints from a type</td><td><code>Eq a => a -> Bool</code></td></tr>
+<tr><td><code>=</code></td><td>Defines a name or function</td><td><code>double x = x * 2</code></td></tr>
+<tr><td><code>|</code></td><td>Guard; constructor separator; comprehension bar</td><td><code>| x > 0 = ...</code></td></tr>
+<tr><td><code>\</code></td><td>Starts a lambda</td><td><code>\x y -> x + y</code></td></tr>
+<tr><td><code>_</code></td><td>Wildcard pattern; in an expression, a typed hole</td><td><code>f _ = 0</code></td></tr>
+<tr><td><code>@</code></td><td>As-pattern; type application</td><td><code>all@(x:_)</code>, <code>read @Int "5"</code></td></tr>
+<tr><td><code>~</code></td><td>Lazy pattern; type equality constraint</td><td><code>f ~(a, b) = 1</code></td></tr>
+<tr><td><code>..</code></td><td>Ranges; export all constructors</td><td><code>[1..10]</code>, <code>Shape(..)</code></td></tr>
+<tr><td><code>`f`</code></td><td>Use a function as an infix operator</td><td><code>x `div` y</code></td></tr>
+<tr><td><code>( op )</code></td><td>Use an operator as a prefix function</td><td><code>(+) 1 2</code></td></tr>
+<tr><td><code>'</code></td><td>Character literal; allowed inside names</td><td><code>'a'</code>, <code>foldl'</code></td></tr>
+<tr><td><code>{-# #-}</code></td><td>Compiler pragma, such as a language extension</td><td><code>{-# LANGUAGE LambdaCase #-}</code></td></tr>
+</tbody></table></div>
+<div class="note"><b>Typed holes</b><p>Write <code>_</code> where you don't know what to put, and GHC's error message tells you the exact type it needs there, plus names in scope that fit. It's a great way to let the compiler guide you.</p></div>
+</div></section>
+
+<section class="page" id="ops-gotchas" data-g="ops" data-t="Operator Gotchas"><div class="in">
+<h1>Operator Gotchas</h1>
+<p class="lead">The traps that catch nearly every programmer coming from another language.</p>
+<h2>1. Negative numbers</h2>
+<p>Minus is the only prefix operator, and it has the precedence of binary <code>-</code>. So <code>f -1</code> means <code>f - 1</code>, subtracting 1 from the function <code>f</code>.</p>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> abs (-5)                     -- right: abs -5 is an error
+ghci> map (subtract 1) [1, 2, 3]   -- (-1) is the number minus one, not a section
+ghci> map (\x -> x - 1) [1, 2, 3]</code></pre>
+<pre class="out">5
+[0,1,2]
+[0,1,2]</pre></div>
+<h2>2. <code>/</code> on whole numbers</h2>
+<pre class="code"><code>half :: Int -> Double
+half n = fromIntegral n / 2     -- n / 2 alone is a type error</code></pre>
+<h2>3. <code>div</code> vs <code>quot</code> with negatives</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> ((-7) `div` 2, (-7) `mod` 2)
+ghci> ((-7) `quot` 2, (-7) `rem` 2)</code></pre>
+<pre class="out">(-4,1)
+(-3,-1)</pre></div>
+<p><code>div</code>/<code>mod</code> behave like Python's <code>//</code> and <code>%</code>; <code>quot</code>/<code>rem</code> behave like C and Java's <code>/</code> and <code>%</code>.</p>
+<h2>4. Three power operators</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> 2 ^ 10          -- integral exponent ≥ 0
+ghci> 2 ^^ (-2)       -- fractional base, negative exponent ok
+ghci> 2 ** 1.5        -- floating exponent
+ghci> 2 ^ (-1)</code></pre>
+<pre class="out">1024
+0.25
+2.8284271247461903
+*** Exception: Negative exponent</pre></div>
+<h2>5. Composition vs application</h2>
+<p><code>length . filter even [1..10]</code> fails, because application binds first: it means <code>length . (filter even [1..10])</code>. Write one of these instead:</p>
+<pre class="code"><code>(length . filter even) [1..10]
+length . filter even $ [1..10]
+length (filter even [1..10])</code></pre>
+<h2>6. <code>not</code> is a function</h2>
+<p><code>not x == y</code> means <code>(not x) == y</code>, not <code>not (x == y)</code>. Use <code>x /= y</code>.</p>
+<h2>7. Chained comparisons</h2>
+<p><code>0 &lt; x &lt; 10</code> is a parse error, because comparison operators are non-associative. Write <code>0 &lt; x &amp;&amp; x &lt; 10</code>.</p>
+<h2>8. Floating point equality</h2>
+<div class="ex"><h3>Example</h3>
+<pre class="code"><code>ghci> 0.1 + 0.2 == 0.3
+ghci> abs (0.1 + 0.2 - 0.3) &lt; 1e-9</code></pre>
+<pre class="out">False
+True</pre></div>
+<h2>9. Backtick sections</h2>
+<p><code>(`div` 2)</code> is <code>\x -> x `div` 2</code>, but <code>(10 `div`)</code> is <code>\x -> 10 `div` x</code>. The side you fill in is the side that's fixed.</p>
+<div class="quiz"><h3>Exercise</h3><p>Apply <code>f</code> to negative one.</p>
+<pre>result = f <input id="q-got" data-a="(-1)¦(negate 1)" aria-label="Answer"></pre>
+<div class="bar"><button class="btn chk">Check answer</button><button class="btn ghost sa">Show answer</button><span class="res" role="status"></span></div></div>
+</div></section>
+
+<!-- ===================== UNIQUE ===================== -->
+<style>
+.uq{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:18px 0}
+.uq>div{background:var(--ex);border-radius:12px;padding:16px 18px}
+.uq h3{margin:0 0 6px;font-size:20px}
+.uq p{margin:0 0 10px;font-size:16px}
+.uq pre{background:var(--cb);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;font-size:14.5px}
+.y,.n,.h{display:inline-block;padding:2px 9px;border-radius:99px;font-size:14px;font-weight:700}
+.y{background:light-dark(#d7f2e4,#1d4a35);color:light-dark(#145c39,#9fe8c3)}
+.n{background:light-dark(#f6dcdc,#4a2323);color:light-dark(#8a1f1f,#ffb4ae)}
+.h{background:light-dark(#f8ecc6,#4a3f1d);color:light-dark(#6e5500,#f0d98a)}
+</style>
+<section class="page" id="unique" data-g="uni" data-t="What Makes Haskell Different"><div class="in">
+<h1>What Makes Haskell Different</h1>
+<p class="lead">Many languages have borrowed bits of Haskell, but few combine all of these. Here's what you'll find in Haskell that is rare or absent elsewhere.</p>
+<div class="uq">
+<div><h3>Purity enforced by types</h3><p>A function's type tells you whether it can have effects. <code>Int -> Int</code> can't print, read files or change state; only <code>IO</code> types can.</p>
+<pre class="code"><code>double :: Int -> Int        -- pure
+greet  :: String -> IO ()   -- performs IO</code></pre></div>
+<div><h3>Lazy by default</h3><p>Nothing is computed until it's needed, so infinite lists and user-defined control structures just work.</p>
+<pre class="code"><code>evens = filter even [1..]   -- infinite
+take 3 evens                -- [2,4,6]</code></pre></div>
+<div><h3>Global type inference</h3><p>Based on Hindley–Milner inference: the compiler can infer the types of whole programs, not just local variables.</p>
+<pre class="code"><code>pairUp x y = (y, x)
+-- inferred: pairUp :: a -> b -> (b, a)</code></pre></div>
+<div><h3>Type classes</h3><p>Ad-hoc polymorphism you can add to any type, including types from other libraries. Rust's traits were influenced by them.</p>
+<pre class="code"><code>instance Show Shape where
+  show (Circle r) = "circle " ++ show r</code></pre></div>
+<div><h3>Higher-kinded types</h3><p>You can abstract over type constructors like <code>Maybe</code>, <code>[]</code> or <code>IO</code> themselves, which is how one <code>fmap</code> works for all of them.</p>
+<pre class="code"><code>class Functor f where
+  fmap :: (a -> b) -> f a -> f b</code></pre></div>
+<div><h3>No null</h3><p>A value is always present unless its type says <code>Maybe</code>. The null pointer error simply can't happen.</p>
+<pre class="code"><code>lookup :: Eq k => k -> [(k, v)] -> Maybe v</code></pre></div>
+<div><h3>Currying everywhere</h3><p>Every function takes one argument. Partial application costs nothing to write.</p>
+<pre class="code"><code>map (max 10) [3, 15, 8]   -- [10,15,10]</code></pre></div>
+<div><h3>Your own operators</h3><p>Define new symbolic operators with chosen precedence and associativity. See <a href="#ops-custom">Define your own</a>.</p>
+<pre class="code"><code>infixr 5 +++
+(+++) = (++)</code></pre></div>
+<div><h3>do works for any Monad</h3><p>The same syntax sequences IO, optional values, lists, parsers, state and more.</p>
+<pre class="code"><code>do { x &lt;- [1, 2]; y &lt;- [x, 10 * x]; return y }
+-- [1,10,2,20]</code></pre></div>
+<div><h3>Immutable bindings</h3><p>There is no assignment statement. A name means one thing in its scope, which makes reasoning by substitution valid.</p>
+<pre class="code"><code>x = 5
+x = 6   -- error: Multiple declarations of 'x'</code></pre></div>
+<div><h3>Typed holes</h3><p>Put <code>_</code> in an expression and the compiler tells you what type belongs there.</p>
+<pre class="code"><code>total = foldr _ 0 [1, 2, 3]
+-- Found hole: _ :: a -> b -> b ...</code></pre></div>
+<div><h3>Search by type</h3><p><a href="https://hoogle.haskell.org">Hoogle</a> finds library functions from a type signature. Searching <code>(a -> b) -> [a] -> [b]</code> finds <code>map</code>.</p>
+<pre class="code"><code>[a] -> Int -> [a]   -- finds take, drop, ...</code></pre></div>
+</div>
+<h2>How common languages compare</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Feature</th><th>Haskell</th><th>Python</th><th>JavaScript</th><th>Java</th><th>Rust</th></tr></thead><tbody>
+<tr><td>Effects tracked in types</td><td><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="h">Mutability only</span></td></tr>
+<tr><td>Lazy evaluation</td><td><span class="y">Default</span></td><td><span class="h">Generators</span></td><td><span class="h">Generators</span></td><td><span class="h">Streams</span></td><td><span class="h">Iterators</span></td></tr>
+<tr><td>Type inference</td><td><span class="y">Whole program</span></td><td><span class="n">Dynamic</span></td><td><span class="n">Dynamic</span></td><td><span class="h">Local <code>var</code></span></td><td><span class="h">Within functions</span></td></tr>
+<tr><td>No null</td><td><span class="y">Maybe</span></td><td><span class="n">None</span></td><td><span class="n">null, undefined</span></td><td><span class="n">null</span></td><td><span class="y">Option</span></td></tr>
+<tr><td>Sum types with exhaustive matching</td><td><span class="y">Yes</span></td><td><span class="h">match, unchecked</span></td><td><span class="n">No</span></td><td><span class="y">Sealed, Java 21+</span></td><td><span class="y">Yes</span></td></tr>
+<tr><td>New custom operators</td><td><span class="y">Yes, with fixity</span></td><td><span class="h">Overload existing</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="h">Overload existing</span></td></tr>
+<tr><td>Automatic currying</td><td><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td></tr>
+<tr><td>Type classes / traits</td><td><span class="y">Type classes</span></td><td><span class="h">Protocols</span></td><td><span class="n">No</span></td><td><span class="h">Interfaces</span></td><td><span class="y">Traits</span></td></tr>
+<tr><td>Higher-kinded types</td><td><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td></tr>
+</tbody></table></div>
+<div class="note"><b>Next step</b><p>Most of these ideas are covered in the tutorial. Start with <a href="#functions">Functions</a> for currying, or <a href="#monads">Functor, Applicative, Monad</a> for effects.</p></div>
+</div></section>
+
+<!-- ===================== REFERENCE ===================== -->
+<section class="page" id="ref" data-g="ref" data-t="Prelude Cheat Sheet"><div class="in">
+<h1>Prelude Cheat Sheet</h1>
+<p class="lead">The functions you'll reach for most. Types are shown specialised to lists for readability; many really work on any <code>Foldable</code>.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Function</th><th>Type</th><th>Example</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>map</code></td><td><code>(a -> b) -> [a] -> [b]</code></td><td><code>map (+1) [1,2]</code></td><td><code>[2,3]</code></td></tr>
+<tr><td><code>filter</code></td><td><code>(a -> Bool) -> [a] -> [a]</code></td><td><code>filter odd [1..5]</code></td><td><code>[1,3,5]</code></td></tr>
+<tr><td><code>foldr</code></td><td><code>(a -> b -> b) -> b -> [a] -> b</code></td><td><code>foldr (-) 0 [1,2,3]</code></td><td><code>2</code></td></tr>
+<tr><td><code>foldl</code></td><td><code>(b -> a -> b) -> b -> [a] -> b</code></td><td><code>foldl (-) 0 [1,2,3]</code></td><td><code>-6</code></td></tr>
+<tr><td><code>zip</code></td><td><code>[a] -> [b] -> [(a, b)]</code></td><td><code>zip [1,2] "ab"</code></td><td><code>[(1,'a'),(2,'b')]</code></td></tr>
+<tr><td><code>zipWith</code></td><td><code>(a -> b -> c) -> [a] -> [b] -> [c]</code></td><td><code>zipWith (+) [1,2] [3,4]</code></td><td><code>[4,6]</code></td></tr>
+<tr><td><code>concatMap</code></td><td><code>(a -> [b]) -> [a] -> [b]</code></td><td><code>concatMap show [1,2,3]</code></td><td><code>"123"</code></td></tr>
+<tr><td><code>take</code> / <code>drop</code></td><td><code>Int -> [a] -> [a]</code></td><td><code>drop 2 "hello"</code></td><td><code>"llo"</code></td></tr>
+<tr><td><code>takeWhile</code></td><td><code>(a -> Bool) -> [a] -> [a]</code></td><td><code>takeWhile (&lt;3) [1..]</code></td><td><code>[1,2]</code></td></tr>
+<tr><td><code>span</code></td><td><code>(a -> Bool) -> [a] -> ([a], [a])</code></td><td><code>span even [2,4,5,6]</code></td><td><code>([2,4],[5,6])</code></td></tr>
+<tr><td><code>replicate</code></td><td><code>Int -> a -> [a]</code></td><td><code>replicate 3 'x'</code></td><td><code>"xxx"</code></td></tr>
+<tr><td><code>words</code> / <code>unwords</code></td><td><code>String -> [String]</code></td><td><code>words "a b  c"</code></td><td><code>["a","b","c"]</code></td></tr>
+<tr><td><code>lines</code> / <code>unlines</code></td><td><code>String -> [String]</code></td><td><code>lines "a\nb"</code></td><td><code>["a","b"]</code></td></tr>
+<tr><td><code>any</code> / <code>all</code></td><td><code>(a -> Bool) -> [a] -> Bool</code></td><td><code>all even [2,4]</code></td><td><code>True</code></td></tr>
+<tr><td><code>sum</code> / <code>product</code></td><td><code>Num a => [a] -> a</code></td><td><code>product [1..5]</code></td><td><code>120</code></td></tr>
+<tr><td><code>maximum</code> / <code>minimum</code></td><td><code>Ord a => [a] -> a</code></td><td><code>maximum "hello"</code></td><td><code>'o'</code></td></tr>
+<tr><td><code>lookup</code></td><td><code>Eq a => a -> [(a, b)] -> Maybe b</code></td><td><code>lookup 1 [(1,"x")]</code></td><td><code>Just "x"</code></td></tr>
+<tr><td><code>show</code></td><td><code>Show a => a -> String</code></td><td><code>show 3.5</code></td><td><code>"3.5"</code></td></tr>
+<tr><td><code>read</code></td><td><code>Read a => String -> a</code></td><td><code>read "42" :: Int</code></td><td><code>42</code></td></tr>
+<tr><td><code>id</code></td><td><code>a -> a</code></td><td><code>id 7</code></td><td><code>7</code></td></tr>
+<tr><td><code>const</code></td><td><code>a -> b -> a</code></td><td><code>const 1 "x"</code></td><td><code>1</code></td></tr>
+<tr><td><code>flip</code></td><td><code>(a -> b -> c) -> b -> a -> c</code></td><td><code>flip (-) 1 10</code></td><td><code>9</code></td></tr>
+<tr><td><code>curry</code> / <code>uncurry</code></td><td><code>((a, b) -> c) -> a -> b -> c</code></td><td><code>uncurry (+) (2,3)</code></td><td><code>5</code></td></tr>
+<tr><td><code>iterate</code></td><td><code>(a -> a) -> a -> [a]</code></td><td><code>take 3 (iterate (*3) 1)</code></td><td><code>[1,3,9]</code></td></tr>
+<tr><td><code>cycle</code></td><td><code>[a] -> [a]</code></td><td><code>take 5 (cycle [1,2])</code></td><td><code>[1,2,1,2,1]</code></td></tr>
+<tr><td><code>maybe</code></td><td><code>b -> (a -> b) -> Maybe a -> b</code></td><td><code>maybe 0 (*2) (Just 4)</code></td><td><code>8</code></td></tr>
+<tr><td><code>either</code></td><td><code>(a -> c) -> (b -> c) -> Either a b -> c</code></td><td><code>either length negate (Left "ab")</code></td><td><code>2</code></td></tr>
+</tbody></table></div>
+<h2>GHCi commands</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody>
+<tr><td><code>:t expr</code></td><td>Show the type of an expression</td></tr>
+<tr><td><code>:i name</code></td><td>Info: definition, instances and fixity</td></tr>
+<tr><td><code>:k Type</code></td><td>Show the kind of a type, e.g. <code>:k Maybe</code> gives <code>Maybe :: * -> *</code></td></tr>
+<tr><td><code>:l File.hs</code></td><td>Load a source file</td></tr>
+<tr><td><code>:r</code></td><td>Reload the loaded files</td></tr>
+<tr><td><code>:doc name</code></td><td>Show the documentation for a name</td></tr>
+<tr><td><code>:set +s</code></td><td>Print time and memory used after each evaluation</td></tr>
+<tr><td><code>:q</code></td><td>Quit</td></tr>
+</tbody></table></div>
+<h2>Further resources</h2>
+<ul>
+<li><a href="https://www.haskell.org/documentation/">haskell.org documentation</a></li>
+<li><a href="https://hoogle.haskell.org">Hoogle</a>, search the libraries by name or type</li>
+<li><a href="https://hackage.haskell.org">Hackage</a>, the Haskell package repository</li>
+<li><a href="https://www.haskell.org/onlinereport/haskell2010/">Haskell 2010 Language Report</a></li>
+</ul>
+</div></section>
+
+<style>
+footer{margin:48px calc(-1*max(16px,4vw)) 0;background:var(--p);color:#ddd6ee;padding:28px max(16px,4vw);font-size:15px}
+footer b{color:#fff;font-size:18px}
+footer a{color:#fff}
+</style>
+<footer><b>Lambda Lessons</b><p>A free, independent Haskell tutorial. Examples were written for GHC 9; output shown is what GHCi prints. Not affiliated with haskell.org.</p></footer>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/haskell.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.documentElement.classList.add('js');
+const pages=[...document.querySelectorAll('section.page')];
+const groups={tut:'Tutorial',ops:'Operators',uni:'Unique to Haskell',ref:'Reference'};
+const toc=document.getElementById('toc');
+toc.innerHTML=Object.keys(groups).map(g=>'<h4>'+groups[g]+'</h4>'+pages.filter(p=>p.dataset.g===g).map(p=>'<a href="#'+p.id+'" data-id="'+p.id+'">'+esc(p.dataset.t)+'</a>').join('')).join('')+'<p class="none" hidden>No matching topics.</p>';
+const links=[...toc.querySelectorAll('a')];
+
+pages.forEach((p,i)=>{
+  if(p.id==='home')return;
+  const prev=pages[i-1],next=pages[i+1];
+  const mk=()=>{const d=document.createElement('div');d.className='pn';d.innerHTML=(prev?'<a class="btn" href="#'+prev.id+'">❮ Previous</a>':'<span></span>')+(next?'<a class="btn" href="#'+next.id+'">Next ❯</a>':'<span></span>');return d};
+  const inner=p.querySelector('.in');
+  inner.prepend(mk());inner.append(mk());
+});
+
+const side=document.getElementById('side'),menu=document.getElementById('menu');
+const setOpen=o=>{document.body.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.addEventListener('click',()=>setOpen(!document.body.classList.contains('open')));
+document.addEventListener('click',e=>{if(document.body.classList.contains('open')&&!side.contains(e.target)&&!menu.contains(e.target))setOpen(false)});
+
+function route(){
+  let id=location.hash.slice(1);
+  let pg=pages.find(p=>p.id===id)||pages[0];
+  pages.forEach(p=>p.classList.toggle('on',p===pg));
+  links.forEach(a=>a.classList.toggle('on',a.dataset.id===pg.id));
+  document.querySelectorAll('.groups a').forEach(a=>a.classList.toggle('on',pg.id!=='home'&&a.dataset.g===pg.dataset.g));
+  setOpen(false);
+  window.scrollTo(0,0);
+  const cur=toc.querySelector('a.on');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest'});
+}
+window.addEventListener('hashchange',route);
+route();
+
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();let n=0;
+  links.forEach(a=>{const p=pages.find(x=>x.id===a.dataset.id);const hit=!v||a.textContent.toLowerCase().includes(v)||p.textContent.toLowerCase().includes(v);a.hidden=!hit;if(hit)n++});
+  toc.querySelectorAll('h4').forEach(h=>{let s=h.nextElementSibling,any=false;while(s&&s.tagName==='A'){if(!s.hidden)any=true;s=s.nextElementSibling}h.hidden=!any});
+  toc.querySelector('.none').hidden=n>0;
+});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=links.find(a=>!a.hidden);if(f)location.hash=f.dataset.id}});
+
+if(window.hljs){
+  try{hljs.configure({ignoreUnescapedHTML:true});
+  document.querySelectorAll('pre.code code').forEach(c=>{c.classList.add('language-haskell');hljs.highlightElement(c)})}catch(e){}
+}
+if(window.katex){
+  document.querySelectorAll('.tex').forEach(el=>{try{katex.render(el.dataset.tex,el,{displayMode:el.tagName==='DIV',throwOnError:false})}catch(e){}});
+}
+
+document.querySelectorAll('.ex').forEach(ex=>{
+  const code=ex.querySelector('pre.code'),out=ex.querySelector('.out');
+  const bar=document.createElement('div');bar.className='bar';
+  if(out){out.hidden=true;const run=document.createElement('button');run.className='btn hot';run.textContent='Show output ❯';
+    run.addEventListener('click',()=>{out.hidden=!out.hidden;run.textContent=out.hidden?'Show output ❯':'Hide output'});bar.append(run)}
+  const cp=document.createElement('button');cp.className='btn ghost';cp.textContent='Copy code';
+  cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.textContent);cp.textContent='Copied'}catch(e){cp.textContent='Copy blocked'}setTimeout(()=>cp.textContent='Copy code',1600)});
+  bar.append(cp);
+  (out||code).after(bar);
+});
+
+const norm=s=>s.replace(/\s+/g,'');
+document.querySelectorAll('.quiz').forEach(qz=>{
+  const ins=[...qz.querySelectorAll('input')],res=qz.querySelector('.res');
+  ins.forEach(i=>{const a=i.dataset.a.split('¦')[0];i.style.width=Math.max(4,a.length+3)+'ch';i.setAttribute('autocomplete','off');i.setAttribute('spellcheck','false');
+    i.addEventListener('keydown',e=>{if(e.key==='Enter')qz.querySelector('.chk').click()})});
+  qz.querySelector('.chk').addEventListener('click',()=>{
+    const ok=ins.every(i=>i.dataset.a.split('¦').some(a=>norm(a)===norm(i.value)));
+    res.textContent=ok?'Correct!':'Not quite, try again.';res.className='res '+(ok?'good':'bad');
+  });
+  qz.querySelector('.sa').addEventListener('click',()=>{ins.forEach(i=>i.value=i.dataset.a.split('¦')[0]);res.textContent='';res.className='res'});
+});
+}
+</script>
+<script src="../../assets/back-to-hub.js" defer></script>
+</body>
+</html>
