@@ -40,7 +40,7 @@ window.PROJECTS = [
     description: "Exam Practice Tool for IBC017 Calculus and Probability, built from the course summary, reference sheet and past exams.",
     category: "Study tools",
     tags: ["Exam prep", "Calculus", "Probability"],
-    url: "https://{gh}.github.io/CalculusPractice/",
+    url: "https://venbak.github.io/CalculusPractice/",
     repo: "https://github.com/{gh}/CalculusPractice",
     date: "2026-12",
     glyph: "∫",
