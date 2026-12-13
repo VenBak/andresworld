@@ -71,7 +71,6 @@ window.PROJECTS = [
     date: "2026-09",
     glyph: "↑",
     color: "#0e7490",
-    draft: true
   },
   {
     id: "undercover-tourist",
