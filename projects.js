@@ -67,7 +67,7 @@ window.PROJECTS = [
     description: "Workout planner and cut tracker: training splits, an exercise library, a calendar log of workouts, calories and weight, and week-over-week trends.",
     category: "Apps",
     tags: ["Fitness", "JavaScript"],
-    url: "",
+    url: "https://venbak.github.io/workout/",
     date: "2026-09",
     glyph: "↑",
     color: "#0e7490",
